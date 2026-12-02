@@ -53,6 +53,11 @@ export async function POST(request: NextRequest) {
     const contentTypes: Record<string, string> = {
       wav: 'audio/wav',
       mp3: 'audio/mpeg',
+      webm: 'audio/webm',
+      ogg: 'audio/ogg',
+      m4a: 'audio/mp4',
+      mp4: 'audio/mp4',
+      aac: 'audio/aac',
       png: 'image/png',
       jpg: 'image/jpeg',
       jpeg: 'image/jpeg',

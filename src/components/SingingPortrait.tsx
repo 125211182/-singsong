@@ -110,15 +110,17 @@ export default function SingingPortrait({ sampleData, melodyData, tolerance, stu
       ...sampleData.map(s => s.time),
       ...melodyData.map(m => m.time)
     ];
+    if (allTimes.length === 0) return;
     const minTime = Math.min(...allTimes);
     const maxTime = Math.max(...allTimes);
     const timeRange = maxTime - minTime || 1;
 
     // 计算 MIDI 范围
     const allMidis = [
-      ...sampleData.filter(s => s.midi).map(s => s.midi!),
+      ...sampleData.filter(s => typeof s.midi === 'number').map(s => s.midi!),
       ...melodyData.map(m => m.midi)
     ];
+    if (allMidis.length === 0) return;
     const minMidi = Math.min(...allMidis) - 1;
     const maxMidi = Math.max(...allMidis) + 1;
     const midiRange = maxMidi - minMidi || 1;
