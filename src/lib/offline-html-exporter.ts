@@ -514,79 +514,181 @@ function buildStandaloneHtml(safeTitle: string, embeddedJson: string): string {
     line-height: 1.8;
   }
 
-  /* 演唱画像区 */
+  /* 演唱画像区（单行头栏 + 真收起 + 固定纵轴 + 纠错胶囊 + 全屏讲评） */
   .portrait-section {
-    flex: 1;
-    min-height: 260px;
     min-width: 0;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     border-top: 1px solid #333;
-    padding: 12px;
+    padding: 8px 12px;
   }
-  .portrait-toggle {
+  .portrait-section.expanded {
+    flex: 1;
+    min-height: 290px;
+  }
+  .portrait-section.fullscreen {
+    position: fixed;
+    inset: 14px;
+    z-index: 200;
+    background: #18181b;
+    border: 1px solid #444;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.85);
+    min-height: 0;
+  }
+  .portrait-header-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     border-radius: 8px;
     background: #1c1c1f;
     border: 1px solid #333;
-    padding: 9px 14px;
-    font-size: 14px;
-    font-weight: 700;
-    color: #fff;
-    cursor: pointer;
-    margin-bottom: 8px;
+    padding: 6px 12px;
+    flex-shrink: 0;
   }
-  .portrait-toggle:hover { background: #242427; }
-  .portrait-toolbar {
+  .portrait-header-left {
     display: flex;
-    justify-content: flex-end;
-    margin-bottom: 8px;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow-x: auto;
   }
-  .portrait-select {
-    font-size: 12px;
-    background: #2a2a2d;
-    border: 1px solid #444;
+  .portrait-tabs { display: flex; gap: 6px; }
+  .portrait-stu-tab {
+    border: 1px solid #3a3a3f;
+    background: #252529;
+    color: #aaa;
     border-radius: 6px;
-    padding: 4px 8px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .portrait-stu-tab.active {
+    border-color: var(--primary);
+    background: rgba(10, 132, 255, 0.2);
     color: #fff;
+  }
+  .portrait-header-btn {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 3px 6px;
+    white-space: nowrap;
   }
   .portrait-box {
     flex: 1;
-    min-height: 180px;
+    min-height: 215px;
     min-width: 0;
+    margin-top: 8px;
     border-radius: 12px;
     background: #1e1e20;
     border: 1px solid #333;
-    padding: 10px;
+    padding: 8px 10px;
     display: flex;
     flex-direction: column;
+    gap: 6px;
     overflow: hidden;
   }
-  .portrait-placeholder {
-    margin: auto;
-    color: #555;
-    font-size: 14px;
-    text-align: center;
+  .portrait-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    flex-shrink: 0;
   }
-  .portrait-canvas-wrap {
+  .portrait-legend-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    color: #b5b5bd;
+  }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  .mini-btn {
+    border: 1px solid #3a3a3f;
+    background: #252529;
+    color: #d4d4dc;
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .mini-btn:hover { background: #323238; }
+  .mini-btn.primary {
+    border-color: rgba(10,132,255,0.5);
+    background: rgba(10,132,255,0.16);
+    color: #5ac8fa;
+    font-weight: 600;
+  }
+  .mini-btn.success {
+    border-color: rgba(48,209,88,0.5);
+    background: rgba(48,209,88,0.16);
+    color: #30d158;
+    font-weight: 600;
+  }
+  .issues-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .issue-chip {
+    border-radius: 999px;
+    border: 1px solid #555;
+    background: #2a2a2e;
+    color: #ddd;
+    padding: 2px 9px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .issue-chip.high { border-color: rgba(255,159,10,0.45); background: rgba(255,159,10,0.12); color: #ffb340; }
+  .issue-chip.high.active { border-color: #ff9f0a; background: rgba(255,159,10,0.28); color: #ffd68a; }
+  .issue-chip.low { border-color: rgba(255,55,95,0.45); background: rgba(255,55,95,0.12); color: #ff6482; }
+  .issue-chip.low.active { border-color: #ff375f; background: rgba(255,55,95,0.28); color: #ff9eb0; }
+  .issue-chip.missed { border-color: #636366; background: rgba(99,99,102,0.25); color: #d1d1d6; }
+  .issue-chip.missed.active { border-color: #aeaeb2; background: rgba(142,142,147,0.35); color: #fff; }
+  .portrait-stage-wrap {
+    position: relative;
     flex: 1;
     min-height: 150px;
     min-width: 0;
-    width: 100%;
+    display: flex;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #161618;
+  }
+  .portrait-canvas-wrap {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
     overflow-x: auto;
     overflow-y: hidden;
-    border-radius: 8px;
-    border: 1px solid #3a3a3d;
   }
-  .portrait-legend {
-    margin-top: 6px;
-    font-size: 11px;
-    color: #888;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+  .portrait-tooltip {
+    position: absolute;
+    left: 70px;
+    top: 8px;
+    z-index: 10;
+    pointer-events: none;
+    background: rgba(0,0,0,0.85);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: #fff;
   }
 
   /* 学生卡片样式 */
@@ -820,26 +922,40 @@ function buildStandaloneHtml(safeTitle: string, embeddedJson: string): string {
         </section>
       </div>
 
-      <!-- 底部：演唱画像 -->
+      <!-- 底部：演唱画像（单行头栏 + 真收起 + 固定纵轴 + 纠错胶囊 + 全屏讲评） -->
       <section id="panePortrait" class="portrait-section">
-        <button id="btnTogglePortrait" class="portrait-toggle" type="button">
-          <span>🎼 演唱画像 <span id="portraitStudentLabel" style="font-size:12px;color:#777;"></span></span>
-          <span id="portraitToggleText" style="color:#0a84ff;">即将展示</span>
-        </button>
-        <div id="portraitToolbar" class="portrait-toolbar hidden">
-          <select id="portraitSelect" class="portrait-select"></select>
-        </div>
-        <div class="portrait-box">
-          <div id="portraitPlaceholder" class="portrait-placeholder">完成演唱后在此显示演唱画像</div>
-          <div id="portraitCanvasWrap" class="portrait-canvas-wrap hidden">
-            <canvas id="portraitCanvas"></canvas>
+        <div class="portrait-header-bar">
+          <div class="portrait-header-left">
+            <span style="font-size:14px;font-weight:700;color:#fff;white-space:nowrap;">🎼 演唱画像</span>
+            <div id="portraitTabs" class="portrait-tabs"></div>
+            <span id="portraitEmptyHint" style="font-size:12px;color:#666;">完成演唱后在此展示音准错音画像与纠错定位</span>
           </div>
-          <div id="portraitLegend" class="portrait-legend hidden">
-            <span>🟢 命中标准音</span>
-            <span>🔴 偏离标准音</span>
-            <span>🔵 标准旋律</span>
-            <span>🟩 容错范围</span>
-            <span style="color:#666;">← 可左右滚动查看完整轨迹 →</span>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <button id="btnTogglePortrait" class="portrait-header-btn hidden" type="button">▲ 收起</button>
+          </div>
+        </div>
+        <div id="portraitBox" class="portrait-box hidden">
+          <div class="portrait-controls-row">
+            <div class="portrait-legend-inline">
+              <span><span style="display:inline-block;width:14px;height:2px;background:#0a84ff;vertical-align:middle;margin-right:4px;"></span>标准旋律</span>
+              <span><span class="dot" style="background:#30d158;"></span><span id="portraitHitRate">唱准</span></span>
+              <span><span class="dot" style="background:#ff9f0a;"></span>偏高↑</span>
+              <span><span class="dot" style="background:#ff375f;"></span>偏低↓</span>
+              <span><span style="display:inline-block;width:8px;height:8px;border:1px dashed #aaa;background:rgba(142,142,147,0.3);margin-right:4px;vertical-align:middle;"></span>漏唱</span>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button id="btnLabelMode" class="mini-btn" type="button">纵轴: 唱名(do re)</button>
+              <button id="btnFitMode" class="mini-btn" type="button">视图: 舒展滚动</button>
+              <button id="btnFullscreenPortrait" class="mini-btn primary" type="button">🔍 放大讲评</button>
+            </div>
+          </div>
+          <div id="portraitIssuesBar" class="issues-bar"></div>
+          <div class="portrait-stage-wrap">
+            <canvas id="portraitAxisCanvas" style="width:62px;height:100%;display:block;flex-shrink:0;"></canvas>
+            <div id="portraitCanvasWrap" class="portrait-canvas-wrap">
+              <canvas id="portraitCanvas" style="display:block;cursor:crosshair;"></canvas>
+            </div>
+            <div id="portraitTooltip" class="portrait-tooltip hidden"></div>
           </div>
         </div>
       </section>
@@ -879,8 +995,18 @@ function buildStandaloneHtml(safeTitle: string, embeddedJson: string): string {
     chunks: [],
     rafId: null,
     students: [],
-    portraitExpanded: true,
+    portraitExpanded: false,
+    portraitFullscreen: false,
     portraitIndex: 0,
+    labelMode: 'solfege',
+    fitMode: 'scroll',
+    selectedIssueId: null,
+    hoverInfo: null,
+    lastAnalysis: null,
+    snippetSource: null,
+    snippetAudio: null,
+    snippetTimer: null,
+    playingKind: null,
     stats: { sampleData: [] }
   };
 
@@ -889,6 +1015,7 @@ function buildStandaloneHtml(safeTitle: string, embeddedJson: string): string {
   const loadingOverlay = $('loadingOverlay');
   const loadingText = $('loadingText');
   const stageCanvas = $('stageCanvas');
+  const portraitAxisCanvas = $('portraitAxisCanvas');
   const portraitCanvas = $('portraitCanvas');
   const portraitCanvasWrap = $('portraitCanvasWrap');
 
@@ -1039,7 +1166,7 @@ function buildStandaloneHtml(safeTitle: string, embeddedJson: string): string {
       return bestDist <= NOTE_WINDOW ? best : undefined;
     }
 
-    let alignedFrames = 0, alignedHits = 0, alignedDiffSum = 0;
+    let alignedFrames = 0, alignedHits = 0, alignedDiffSum = 0, appliedOffset = 0;
     if (voicedSamples.length >= 20 && melodyData.length > 0) {
       let bestOffset = 0, bestHits = -1, bestNoteFrames = -1;
       for (let offset = -4; offset <= 4.0001; offset += 0.05) {
@@ -1056,6 +1183,7 @@ function buildStandaloneHtml(safeTitle: string, embeddedJson: string): string {
         }
       }
       if (Math.abs(bestOffset) > 0.0001) {
+        appliedOffset = bestOffset;
         for (const s of sampleData) s.time -= bestOffset;
       }
       for (const s of voicedSamples) {
@@ -1326,7 +1454,7 @@ function buildStandaloneHtml(safeTitle: string, embeddedJson: string): string {
       total, pitch: scorePitch, rhythm: scoreRhythm, emotion: scoreEmotion,
       rank: 'Lv.' + rankInfo.lv, rankTitle: rankInfo.title, rankColor: rankInfo.color,
       comments: { overall: cOverall, pitch: cPitch, rhythm: cRhythm, emotion: cEmotion },
-      phraseScores, alignedSampleData: sampleData
+      phraseScores, alignedSampleData: sampleData, timeOffset: appliedOffset
     };
   }
 
@@ -1427,122 +1555,459 @@ function buildStandaloneHtml(safeTitle: string, embeddedJson: string): string {
     }
   }
 
-  // ================= 演唱画像渲染 =================
+  // ================= 演唱画像诊断与渲染（与在线版完全一致） =================
+  const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  const SOLFEGE_NAMES = ['1 do', '#1', '2 re', '#2', '3 mi', '4 fa', '#4', '5 sol', '#5', '6 la', '#6', '7 si'];
+  const PORTRAIT_PAD = { top: 16, right: 24, bottom: 28, left: 12 };
+  const AXIS_W = 62;
+
   function midiToNoteName(midi) {
-    const names = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-    return names[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1);
+    const r = Math.round(midi);
+    return NOTE_NAMES[((r % 12) + 12) % 12] + (Math.floor(r / 12) - 1);
+  }
+  function midiToSolfege(midi) {
+    const r = Math.round(midi);
+    return SOLFEGE_NAMES[((r % 12) + 12) % 12];
+  }
+  function isNaturalNote(midi) {
+    const pc = ((Math.round(midi) % 12) + 12) % 12;
+    return pc === 0 || pc === 2 || pc === 4 || pc === 5 || pc === 7 || pc === 9 || pc === 11;
+  }
+  function formatMidiAxis(midi) {
+    const r = Math.round(midi);
+    if (state.labelMode === 'note') return midiToNoteName(r);
+    const sol = midiToSolfege(r);
+    return (((r % 12) + 12) % 12 === 0) ? (sol + ' (C' + (Math.floor(r / 12) - 1) + ')') : sol;
+  }
+  function median3(a, b, c) {
+    if ((a <= b && b <= c) || (c <= b && b <= a)) return b;
+    if ((b <= a && a <= c) || (c <= a && a <= b)) return a;
+    return c;
+  }
+
+  function stopSnippetPlayback() {
+    if (state.snippetTimer) { clearTimeout(state.snippetTimer); state.snippetTimer = null; }
+    if (state.snippetSource) {
+      try { state.snippetSource.onended = null; state.snippetSource.stop(); } catch {}
+      state.snippetSource = null;
+    }
+    if (state.snippetAudio) { state.snippetAudio.pause(); state.snippetAudio = null; }
+    state.playingKind = null;
+  }
+
+  function analyzePortrait(sampleData, melodyData) {
+    const sortedMel = melodyData.map((m) => m.midi).sort((a, b) => a - b);
+    const medianMel = sortedMel.length ? sortedMel[Math.floor(sortedMel.length / 2)] : 60;
+
+    function findNearMel(t, win) {
+      if (!melodyData.length) return undefined;
+      let lo = 0, hi = melodyData.length - 1;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (melodyData[mid].time < t) lo = mid + 1; else hi = mid; }
+      let best, bestD = Infinity;
+      for (const idx of [lo, lo - 1]) {
+        if (idx >= 0 && idx < melodyData.length) {
+          const d = Math.abs(melodyData[idx].time - t);
+          if (d < bestD) { bestD = d; best = melodyData[idx]; }
+        }
+      }
+      return bestD <= win ? best : undefined;
+    }
+
+    const rawPts = [];
+    for (const s of sampleData) {
+      if (!s.hasPitch || typeof s.midi !== 'number') continue;
+      const note = findNearMel(s.time, 0.12);
+      const anchor = note ? note.midi : medianMel;
+      const aligned = s.midi + 12 * Math.round((anchor - s.midi) / 12);
+      if (note) {
+        const diff = aligned - note.midi;
+        const st = Math.abs(diff) < CONFIG.tolerance ? 'hit' : (diff > 0 ? 'high' : 'low');
+        rawPts.push({ time: s.time, displayMidi: aligned, refMidi: note.midi, signedDiff: diff, status: st });
+      } else {
+        rawPts.push({ time: s.time, displayMidi: aligned, status: 'free' });
+      }
+    }
+
+    const points = rawPts.map((pt, i) => {
+      if (i === 0 || i === rawPts.length - 1) return pt;
+      const p = rawPts[i - 1], n = rawPts[i + 1];
+      if (pt.time - p.time < 0.16 && n.time - pt.time < 0.16 && Math.abs(pt.displayMidi - p.displayMidi) > 3 && Math.abs(pt.displayMidi - n.displayMidi) > 3 && Math.abs(p.displayMidi - n.displayMidi) < 2.5) {
+        const sm = median3(p.displayMidi, pt.displayMidi, n.displayMidi);
+        if (typeof pt.refMidi === 'number') {
+          const diff = sm - pt.refMidi;
+          return Object.assign({}, pt, { displayMidi: sm, signedDiff: diff, status: Math.abs(diff) < CONFIG.tolerance ? 'hit' : (diff > 0 ? 'high' : 'low') });
+        }
+        return Object.assign({}, pt, { displayMidi: sm });
+      }
+      return pt;
+    });
+
+    const voicedTimes = sampleData.filter((s) => s.volume > CONFIG.voiceVolThreshold).map((s) => s.time).sort((a, b) => a - b);
+    function hasVoiceNear(t) {
+      if (!voicedTimes.length) return false;
+      let lo = 0, hi = voicedTimes.length - 1;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (voicedTimes[mid] < t) lo = mid + 1; else hi = mid; }
+      for (const idx of [lo, lo - 1]) if (idx >= 0 && idx < voicedTimes.length && Math.abs(voicedTimes[idx] - t) <= 0.28) return true;
+      return false;
+    }
+
+    const missedRegions = [];
+    if (melodyData.length && sampleData.length) {
+      let sStart = null, sEnd = 0, mSum = 0, mCnt = 0;
+      const flushM = () => {
+        if (sStart !== null && sEnd - sStart >= 0.55 && mCnt >= 6) missedRegions.push({ startTime: Math.max(0, sStart), endTime: Math.max(0, sEnd), avgMidi: mSum / mCnt });
+        sStart = null; mSum = 0; mCnt = 0;
+      };
+      for (let i = 0; i < melodyData.length; i++) {
+        const m = melodyData[i];
+        if (i > 0 && m.time - melodyData[i - 1].time > 0.3) flushM();
+        if (!hasVoiceNear(m.time)) { if (sStart === null) sStart = m.time; sEnd = m.time; mSum += m.midi; mCnt++; }
+        else flushM();
+      }
+      flushM();
+    }
+
+    const rawIssues = [];
+    let curKind = null, cStart = 0, cEnd = 0, dSum = 0, dCnt = 0;
+    const flushP = () => {
+      if (curKind && cEnd - cStart >= 0.35 && dCnt >= 4) {
+        const ad = dSum / dCnt, st = Math.max(0, cStart), en = Math.max(st, cEnd);
+        rawIssues.push({
+          id: curKind + '_' + st.toFixed(1) + '_' + en.toFixed(1),
+          kind: curKind, startTime: st, endTime: en, avgDiff: ad,
+          label: (curKind === 'high' ? '📈 ' : '📉 ') + st.toFixed(1) + '-' + en.toFixed(1) + 's ' + (curKind === 'high' ? '偏高 ' : '偏低 ') + ad.toFixed(1) + '半音',
+          severity: (en - st) * ad
+        });
+      }
+      curKind = null; dSum = 0; dCnt = 0;
+    };
+    for (const pt of points) {
+      if (pt.status === 'high' || pt.status === 'low') {
+        if (curKind === pt.status && pt.time - cEnd <= 0.32) { cEnd = pt.time; dSum += Math.abs(pt.signedDiff || 0); dCnt++; }
+        else { flushP(); curKind = pt.status; cStart = pt.time; cEnd = pt.time; dSum = Math.abs(pt.signedDiff || 0); dCnt = 1; }
+      } else if (curKind && pt.time - cEnd > 0.32) flushP();
+    }
+    flushP();
+    for (const m of missedRegions) {
+      rawIssues.push({ id: 'missed_' + m.startTime.toFixed(1), kind: 'missed', startTime: m.startTime, endTime: m.endTime, avgDiff: 0, label: '🔇 ' + m.startTime.toFixed(1) + '-' + m.endTime.toFixed(1) + 's 漏唱', severity: (m.endTime - m.startTime) * 2.2 });
+    }
+    const issues = rawIssues.sort((a, b) => b.severity - a.severity).slice(0, 4).sort((a, b) => a.startTime - b.startTime);
+
+    const allTimes = [...melodyData.map((m) => m.time), ...sampleData.map((s) => s.time)];
+    const minTime = allTimes.length ? Math.max(0, Math.min(...allTimes)) : 0;
+    const maxTime = allTimes.length ? Math.max(minTime + 1, ...allTimes) : 10;
+    let minMidi = 55, maxMidi = 75;
+    if (sortedMel.length) {
+      minMidi = Math.floor(sortedMel[Math.floor(sortedMel.length * 0.02)] - 4);
+      maxMidi = Math.ceil(sortedMel[Math.min(sortedMel.length - 1, Math.ceil(sortedMel.length * 0.98))] + 4);
+    } else if (points.length) {
+      const sm = points.map((p) => p.displayMidi).sort((a, b) => a - b);
+      minMidi = Math.floor(sm[0] - 2); maxMidi = Math.ceil(sm[sm.length - 1] + 2);
+    }
+
+    let hitCount = 0, evalCount = 0;
+    for (const p of points) { if (p.status === 'hit') { hitCount++; evalCount++; } else if (p.status === 'high' || p.status === 'low') evalCount++; }
+    return { points, missedRegions, issues, minTime, maxTime, minMidi, maxMidi, hitRate: evalCount ? Math.round((hitCount / evalCount) * 100) : 0 };
+  }
+
+  function playRefSnippet(issue) {
+    if (!state.refBuffer) return;
+    stopSnippetPlayback();
+    const ctx = getAudioContext();
+    const startSec = Math.max(0, issue.startTime - 0.3);
+    const dur = Math.min(Math.max(0.8, issue.endTime - issue.startTime + 0.7), Math.max(0.5, state.refBuffer.duration - startSec));
+    const run = () => {
+      const src = ctx.createBufferSource();
+      src.buffer = state.refBuffer;
+      src.connect(ctx.destination);
+      src.onended = () => { state.playingKind = null; renderPortraitIssuesBar(); };
+      src.start(0, startSec, dur);
+      state.snippetSource = src;
+      state.playingKind = 'ref';
+      renderPortraitIssuesBar();
+    };
+    if (ctx.state === 'suspended') ctx.resume().then(run); else run();
+  }
+
+  function playStudentSnippet(issue, stu) {
+    if (!stu || !stu.audioUrl) return;
+    stopSnippetPlayback();
+    const audio = new Audio(stu.audioUrl);
+    const startSec = Math.max(0, issue.startTime + (stu.timeOffset || 0) - 0.3);
+    const durMs = Math.max(900, (issue.endTime - issue.startTime + 0.7) * 1000);
+    state.snippetAudio = audio;
+    const go = () => {
+      try { audio.currentTime = startSec; } catch {}
+      audio.play().then(() => {
+        state.playingKind = 'student';
+        renderPortraitIssuesBar();
+        state.snippetTimer = setTimeout(() => { stopSnippetPlayback(); renderPortraitIssuesBar(); }, durMs);
+      }).catch(() => {});
+    };
+    audio.onended = () => { stopSnippetPlayback(); renderPortraitIssuesBar(); };
+    if (audio.readyState >= 1) go(); else audio.addEventListener('loadedmetadata', go, { once: true });
+  }
+
+  function renderPortraitIssuesBar() {
+    const bar = $('portraitIssuesBar');
+    const analysis = state.lastAnalysis;
+    const stu = state.students[state.portraitIndex] || state.students[0];
+    if (!analysis) { bar.innerHTML = ''; return; }
+    if (!analysis.issues.length) {
+      bar.innerHTML = '<span style="border-radius:999px;border:1px solid rgba(48,209,88,0.35);background:rgba(48,209,88,0.1);color:#30d158;padding:2px 9px;">✨ 本次演唱整体音准稳定，未检出明显连续跑调或漏唱段落</span>';
+      return;
+    }
+    const sel = analysis.issues.find((i) => i.id === state.selectedIssueId);
+    let html = '<span style="color:#8e8e93;">重点纠错：</span>' + analysis.issues.map((iss) =>
+      '<button type="button" class="issue-chip ' + iss.kind + (iss.id === state.selectedIssueId ? ' active' : '') + '" data-issue="' + escapeHtml(iss.id) + '">' + escapeHtml(iss.label) + '</button>'
+    ).join('');
+    if (sel) {
+      html += '<div style="margin-left:auto;display:flex;gap:6px;">';
+      if (state.refBuffer) html += '<button type="button" id="btnPlayRefSeg" class="mini-btn primary">' + (state.playingKind === 'ref' ? '⏹ 停止范唱' : '🎵 听范唱这句') + '</button>';
+      if (stu && stu.audioUrl) html += '<button type="button" id="btnPlayStuSeg" class="mini-btn success">' + (state.playingKind === 'student' ? '⏹ 停止学生' : '▶ 听学生这句') + '</button>';
+      html += '</div>';
+    }
+    bar.innerHTML = html;
+    bar.querySelectorAll('[data-issue]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopSnippetPlayback();
+        const id = btn.dataset.issue;
+        state.selectedIssueId = state.selectedIssueId === id ? null : id;
+        const found = analysis.issues.find((i) => i.id === state.selectedIssueId);
+        renderPortraitIssuesBar();
+        drawPortraitCanvases();
+        if (found && state.fitMode === 'scroll') {
+          const pw = state.plotCanvasWidth - PORTRAIT_PAD.left - PORTRAIT_PAD.right;
+          const midT = (found.startTime + found.endTime) / 2;
+          const x = PORTRAIT_PAD.left + ((midT - analysis.minTime) / Math.max(1, analysis.maxTime - analysis.minTime)) * pw;
+          portraitCanvasWrap.scrollTo({ left: Math.max(0, x - portraitCanvasWrap.clientWidth / 2), behavior: 'smooth' });
+        }
+      });
+    });
+    const refBtn = $('btnPlayRefSeg');
+    if (refBtn && sel) refBtn.addEventListener('click', () => { if (state.playingKind === 'ref') { stopSnippetPlayback(); renderPortraitIssuesBar(); } else playRefSnippet(sel); });
+    const stuBtn = $('btnPlayStuSeg');
+    if (stuBtn && sel) stuBtn.addEventListener('click', () => { if (state.playingKind === 'student') { stopSnippetPlayback(); renderPortraitIssuesBar(); } else playStudentSnippet(sel, stu); });
+  }
+
+  function drawPortraitCanvases() {
+    const analysis = state.lastAnalysis;
+    if (!analysis) return;
+    const melodyData = state.melodyData || [];
+    const wrapW = Math.max(320, portraitCanvasWrap.clientWidth || 700);
+    const height = Math.max(165, portraitCanvasWrap.clientHeight || 200);
+    const timeRange = Math.max(1, analysis.maxTime - analysis.minTime);
+    const width = state.fitMode === 'fit' ? wrapW : Math.min(5400, Math.round(Math.max(wrapW, timeRange * 60 + PORTRAIT_PAD.left + PORTRAIT_PAD.right)));
+    state.plotCanvasWidth = width;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const ph = height - PORTRAIT_PAD.top - PORTRAIT_PAD.bottom;
+    const pw = width - PORTRAIT_PAD.left - PORTRAIT_PAD.right;
+    const midiRange = Math.max(1, analysis.maxMidi - analysis.minMidi);
+    const t2x = (t) => PORTRAIT_PAD.left + ((t - analysis.minTime) / timeRange) * pw;
+    const m2y = (m) => PORTRAIT_PAD.top + ph - ((Math.max(analysis.minMidi, Math.min(analysis.maxMidi, m)) - analysis.minMidi) / midiRange) * ph;
+
+    // 1. 左侧固定音高轴
+    portraitAxisCanvas.width = Math.round(AXIS_W * dpr);
+    portraitAxisCanvas.height = Math.round(height * dpr);
+    portraitAxisCanvas.style.height = height + 'px';
+    const actx = portraitAxisCanvas.getContext('2d');
+    actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    actx.fillStyle = '#18181b';
+    actx.fillRect(0, 0, AXIS_W, height);
+    actx.strokeStyle = '#333';
+    actx.beginPath(); actx.moveTo(AXIS_W - 0.5, 0); actx.lineTo(AXIS_W - 0.5, height); actx.stroke();
+    const labelStep = Math.max(1, Math.ceil(midiRange / Math.max(2, Math.floor(ph / 18))));
+    actx.textAlign = 'right';
+    for (let m = Math.ceil(analysis.minMidi); m <= analysis.maxMidi; m++) {
+      const nat = isNaturalNote(m);
+      if (labelStep === 1 ? !(nat || m % 2 === 0) : (m - Math.ceil(analysis.minMidi)) % labelStep !== 0) continue;
+      actx.fillStyle = nat ? '#c4c4cc' : '#5e5e66';
+      actx.font = nat ? '600 10px sans-serif' : '10px sans-serif';
+      actx.fillText(formatMidiAxis(m), AXIS_W - 6, m2y(m) + 3.5);
+    }
+
+    // 2. 右侧旋律图
+    portraitCanvas.width = Math.round(width * dpr);
+    portraitCanvas.height = Math.round(height * dpr);
+    portraitCanvas.style.width = width + 'px';
+    portraitCanvas.style.height = height + 'px';
+    const ctx = portraitCanvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#161618';
+    ctx.fillRect(0, 0, width, height);
+
+    for (let m = Math.ceil(analysis.minMidi); m <= analysis.maxMidi; m++) {
+      const y = m2y(m);
+      ctx.strokeStyle = isNaturalNote(m) ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.025)';
+      ctx.lineWidth = isNaturalNote(m) ? 0.8 : 0.5;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+    }
+    const tStep = timeRange > 120 ? 15 : timeRange > 60 ? 10 : timeRange > 25 ? 5 : timeRange > 10 ? 2 : 1;
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'center';
+    for (let t = Math.ceil(analysis.minTime / tStep) * tStep; t <= analysis.maxTime; t += tStep) {
+      const x = t2x(t);
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.beginPath(); ctx.moveTo(x, PORTRAIT_PAD.top); ctx.lineTo(x, height - PORTRAIT_PAD.bottom); ctx.stroke();
+      ctx.fillStyle = '#7c7c84';
+      ctx.fillText(t + 's', x, height - 10);
+    }
+
+    // 漏唱区域
+    for (const r of analysis.missedRegions) {
+      const x1 = t2x(r.startTime), bw = Math.max(8, t2x(r.endTime) - x1);
+      ctx.fillStyle = 'rgba(142,142,147,0.13)';
+      ctx.fillRect(x1, PORTRAIT_PAD.top, bw, ph);
+      ctx.save(); ctx.strokeStyle = 'rgba(174,174,178,0.45)'; ctx.setLineDash([4, 3]);
+      ctx.strokeRect(x1 + 0.5, PORTRAIT_PAD.top + 0.5, bw - 1, ph - 1); ctx.restore();
+      if (bw >= 30) { ctx.fillStyle = 'rgba(174,174,178,0.85)'; ctx.font = '600 10px sans-serif'; ctx.fillText('漏唱', x1 + bw / 2, PORTRAIT_PAD.top + 13); }
+    }
+
+    // 选中错音高亮
+    const sel = analysis.issues.find((i) => i.id === state.selectedIssueId);
+    if (sel) {
+      const sx1 = t2x(sel.startTime), sw = Math.max(14, t2x(sel.endTime) - sx1);
+      ctx.fillStyle = 'rgba(255,214,10,0.13)';
+      ctx.fillRect(sx1, PORTRAIT_PAD.top, sw, ph);
+      ctx.save(); ctx.strokeStyle = 'rgba(255,214,10,0.85)'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 3]);
+      ctx.strokeRect(sx1 + 0.5, PORTRAIT_PAD.top + 0.5, sw - 1, ph - 1); ctx.restore();
+    }
+
+    // 容错带（断段）
+    ctx.fillStyle = 'rgba(48, 209, 88, 0.1)';
+    for (let i = 0; i < melodyData.length - 1; i++) {
+      const m1 = melodyData[i], m2 = melodyData[i + 1];
+      if (m2.time - m1.time > 0.25) continue;
+      const x1 = t2x(m1.time), x2 = t2x(m2.time);
+      ctx.beginPath(); ctx.moveTo(x1, m2y(m1.midi + CONFIG.tolerance)); ctx.lineTo(x2, m2y(m2.midi + CONFIG.tolerance));
+      ctx.lineTo(x2, m2y(m2.midi - CONFIG.tolerance)); ctx.lineTo(x1, m2y(m1.midi - CONFIG.tolerance)); ctx.closePath(); ctx.fill();
+    }
+
+    // 偏高/偏低阴影带
+    for (let i = 0; i < analysis.points.length - 1; i++) {
+      const p1 = analysis.points[i], p2 = analysis.points[i + 1];
+      if (p2.time - p1.time > 0.22) continue;
+      if ((p1.status === 'high' || p1.status === 'low') && p1.status === p2.status && typeof p1.refMidi === 'number' && typeof p2.refMidi === 'number') {
+        const x1 = t2x(p1.time), x2 = t2x(p2.time);
+        ctx.fillStyle = p1.status === 'high' ? 'rgba(255,159,10,0.26)' : 'rgba(255,55,95,0.26)';
+        ctx.beginPath(); ctx.moveTo(x1, m2y(p1.displayMidi)); ctx.lineTo(x2, m2y(p2.displayMidi));
+        ctx.lineTo(x2, m2y(p2.refMidi)); ctx.lineTo(x1, m2y(p1.refMidi)); ctx.closePath(); ctx.fill();
+      }
+    }
+
+    // 标准旋律（断线）
+    ctx.strokeStyle = '#0a84ff';
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (let i = 0; i < melodyData.length; i++) {
+      const p = melodyData[i], prev = i > 0 ? melodyData[i - 1] : null;
+      if (!prev || p.time - prev.time > 0.25) ctx.moveTo(t2x(p.time), m2y(p.midi));
+      else ctx.lineTo(t2x(p.time), m2y(p.midi));
+    }
+    ctx.stroke();
+
+    // 学生轨迹（八度对齐+去毛刺+断线）
+    const colorOf = (s) => s === 'hit' ? '#30d158' : s === 'high' ? '#ff9f0a' : s === 'low' ? '#ff375f' : '#636366';
+    ctx.lineWidth = 2.2;
+    for (let i = 0; i < analysis.points.length - 1; i++) {
+      const p1 = analysis.points[i], p2 = analysis.points[i + 1];
+      if (p2.time - p1.time > 0.22) continue;
+      ctx.strokeStyle = colorOf(p1.status);
+      ctx.beginPath(); ctx.moveTo(t2x(p1.time), m2y(p1.displayMidi)); ctx.lineTo(t2x(p2.time), m2y(p2.displayMidi)); ctx.stroke();
+    }
+    let lastX = -999;
+    for (const p of analysis.points) {
+      const x = t2x(p.time);
+      if (x - lastX < 5 && p.status === 'hit') continue;
+      lastX = x;
+      ctx.fillStyle = colorOf(p.status);
+      ctx.beginPath(); ctx.arc(x, m2y(p.displayMidi), p.status === 'high' || p.status === 'low' ? 3.2 : 2.3, 0, Math.PI * 2); ctx.fill();
+    }
+
+    if (state.hoverInfo) {
+      const hx = t2x(state.hoverInfo.time);
+      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(hx, PORTRAIT_PAD.top); ctx.lineTo(hx, height - PORTRAIT_PAD.bottom); ctx.stroke(); ctx.restore();
+    }
   }
 
   function renderPortrait() {
     const hasData = state.students.length > 0;
-    const stu = hasData ? state.students[state.portraitIndex] || state.students[0] : null;
-    $('portraitStudentLabel').textContent = stu ? ('（' + stu.name + '）') : '';
-    $('portraitToggleText').textContent = !hasData ? '即将展示' : (state.portraitExpanded ? '▲ 收起' : '▼ 展开');
-    $('portraitToolbar').classList.toggle('hidden', !hasData);
+    const stu = hasData ? (state.students[state.portraitIndex] || state.students[0]) : null;
+    const sec = $('panePortrait');
+    sec.classList.toggle('expanded', hasData && state.portraitExpanded && !state.portraitFullscreen);
+    sec.classList.toggle('fullscreen', hasData && state.portraitFullscreen);
 
-    const sel = $('portraitSelect');
-    sel.innerHTML = state.students.map((s, i) => '<option value="' + i + '"' + (i === state.portraitIndex ? ' selected' : '') + '>' + escapeHtml(s.name) + '（' + s.total + '分）</option>').join('');
+    $('portraitEmptyHint').classList.toggle('hidden', hasData);
+    $('btnTogglePortrait').classList.toggle('hidden', !hasData || state.portraitFullscreen);
+    $('btnTogglePortrait').textContent = state.portraitExpanded ? '▲ 收起' : '▼ 展开画像';
+    $('btnFullscreenPortrait').textContent = state.portraitFullscreen ? '✕ 退出全屏' : '🔍 放大讲评';
+    $('btnLabelMode').textContent = state.labelMode === 'solfege' ? '纵轴: 唱名(do re)' : '纵轴: 音名(C4 D4)';
+    $('btnFitMode').textContent = state.fitMode === 'scroll' ? '视图: 舒展滚动' : '视图: 全曲总览';
 
-    if (!hasData || !state.portraitExpanded) {
-      $('portraitPlaceholder').classList.remove('hidden');
-      $('portraitPlaceholder').textContent = hasData ? '点击「▼ 展开」查看演唱画像' : '完成演唱后在此显示演唱画像';
-      portraitCanvasWrap.classList.add('hidden');
-      $('portraitLegend').classList.add('hidden');
+    const tabsEl = $('portraitTabs');
+    tabsEl.innerHTML = state.students.map((s, i) =>
+      '<button type="button" class="portrait-stu-tab' + (i === state.portraitIndex ? ' active' : '') + '" data-stu="' + i + '">' +
+      escapeHtml(s.name) + ' · <span style="color:' + s.rankColor + '">' + s.total + '分</span></button>'
+    ).join('');
+    tabsEl.querySelectorAll('[data-stu]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopSnippetPlayback();
+        state.portraitIndex = Number(btn.dataset.stu);
+        state.portraitExpanded = true;
+        state.selectedIssueId = null;
+        state.hoverInfo = null;
+        renderPortrait();
+      });
+    });
+
+    const showBox = hasData && (state.portraitExpanded || state.portraitFullscreen);
+    $('portraitBox').classList.toggle('hidden', !showBox);
+    if (!showBox || !stu) return;
+
+    state.lastAnalysis = analyzePortrait(stu.sampleData || [], state.melodyData || []);
+    $('portraitHitRate').textContent = '唱准(' + state.lastAnalysis.hitRate + '%)';
+    renderPortraitIssuesBar();
+    requestAnimationFrame(drawPortraitCanvases);
+  }
+
+  function inspectPortraitAt(clientX) {
+    const analysis = state.lastAnalysis;
+    const tip = $('portraitTooltip');
+    if (!analysis || !state.plotCanvasWidth) { tip.classList.add('hidden'); return; }
+    const rect = portraitCanvas.getBoundingClientRect();
+    const pw = state.plotCanvasWidth - PORTRAIT_PAD.left - PORTRAIT_PAD.right;
+    if (pw <= 0) return;
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left - PORTRAIT_PAD.left) / pw));
+    const t = analysis.minTime + ratio * Math.max(1, analysis.maxTime - analysis.minTime);
+
+    let best = null, bestD = 0.25;
+    for (const pt of analysis.points) { const d = Math.abs(pt.time - t); if (d < bestD) { bestD = d; best = pt; } }
+    if (best) {
+      state.hoverInfo = { time: best.time };
+      let msg = '<span style="color:#8e8e93;margin-right:8px;">' + best.time.toFixed(1) + 's</span>';
+      if (best.status === 'hit') msg += '<span style="color:#30d158;font-weight:700;">✅ 唱准了！</span>';
+      else if (best.status === 'high') msg += '<span style="color:#ff9f0a;font-weight:700;">📈 偏高 ' + Math.abs(best.signedDiff || 0).toFixed(1) + ' 半音</span> <span style="color:#ccc;">标准 ' + midiToNoteName(best.refMidi) + '(' + midiToSolfege(best.refMidi) + ') → 实唱 ' + midiToNoteName(best.displayMidi) + '</span>';
+      else if (best.status === 'low') msg += '<span style="color:#ff375f;font-weight:700;">📉 偏低 ' + Math.abs(best.signedDiff || 0).toFixed(1) + ' 半音</span> <span style="color:#ccc;">标准 ' + midiToNoteName(best.refMidi) + '(' + midiToSolfege(best.refMidi) + ') → 实唱 ' + midiToNoteName(best.displayMidi) + '</span>';
+      else msg += '<span style="color:#999;">间奏或换气间隙</span>';
+      tip.innerHTML = msg;
+      tip.classList.remove('hidden');
+      drawPortraitCanvases();
       return;
     }
-
-    $('portraitPlaceholder').classList.add('hidden');
-    portraitCanvasWrap.classList.remove('hidden');
-    $('portraitLegend').classList.remove('hidden');
-
-    const sampleData = stu.sampleData || [];
-    const melodyData = state.melodyData || [];
-    if (!sampleData.length) return;
-
-    const allTimes = [...sampleData.map((s) => s.time), ...melodyData.map((m) => m.time)];
-    const allMidis = [...sampleData.filter((s) => typeof s.midi === 'number').map((s) => s.midi), ...melodyData.map((m) => m.midi)];
-    if (!allTimes.length || !allMidis.length) return;
-
-    const minTime = Math.min(...allTimes), maxTime = Math.max(...allTimes);
-    const timeRange = maxTime - minTime || 1;
-    const minMidi = Math.min(...allMidis) - 1, maxMidi = Math.max(...allMidis) + 1;
-    const midiRange = maxMidi - minMidi || 1;
-
-    const width = Math.min(5400, Math.max(800, maxTime * 50));
-    const height = Math.max(200, portraitCanvasWrap.clientHeight || 220);
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    portraitCanvas.width = width * dpr;
-    portraitCanvas.height = height * dpr;
-    portraitCanvas.style.width = width + 'px';
-    portraitCanvas.style.height = height + 'px';
-
-    const ctx = portraitCanvas.getContext('2d');
-    if (!ctx) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    ctx.fillStyle = '#1a1a1a';
-    ctx.fillRect(0, 0, width, height);
-
-    const pad = { top: 28, right: 20, bottom: 36, left: 56 };
-    const pw = width - pad.left - pad.right;
-    const ph = height - pad.top - pad.bottom;
-    const t2x = (t) => pad.left + ((t - minTime) / timeRange) * pw;
-    const m2y = (m) => pad.top + ph - ((m - minMidi) / midiRange) * ph;
-
-    ctx.strokeStyle = '#333';
-    ctx.lineWidth = 0.5;
-    const gridInt = Math.max(1, Math.ceil(midiRange / (ph / 10)));
-    for (let m = Math.ceil(minMidi); m <= maxMidi; m += gridInt) {
-      const y = m2y(m);
-      ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(width - pad.right, y); ctx.stroke();
+    const missed = analysis.missedRegions.find((r) => t >= r.startTime && t <= r.endTime);
+    if (missed) {
+      state.hoverInfo = { time: t };
+      tip.innerHTML = '<span style="color:#8e8e93;margin-right:8px;">' + t.toFixed(1) + 's</span><span style="color:#d1d1d6;font-weight:700;">🔇 漏唱/未发声 · 建议跟着范唱补上这句</span>';
+      tip.classList.remove('hidden');
+      drawPortraitCanvases();
+      return;
     }
-    ctx.fillStyle = '#888';
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'right';
-    const labelInt = Math.max(1, Math.ceil(midiRange / Math.max(1, Math.floor(ph / 20))));
-    for (let m = Math.ceil(minMidi); m <= maxMidi; m += labelInt) {
-      ctx.fillText(midiToNoteName(m), pad.left - 8, m2y(m) + 4);
-    }
-    const tStep = timeRange > 120 ? 30 : timeRange > 60 ? 15 : timeRange > 30 ? 10 : timeRange > 10 ? 5 : 2;
-    ctx.textAlign = 'center';
-    for (let t = Math.ceil(minTime / tStep) * tStep; t <= maxTime; t += tStep) {
-      const x = t2x(t);
-      ctx.beginPath(); ctx.moveTo(x, pad.top); ctx.lineTo(x, height - pad.bottom); ctx.stroke();
-      ctx.fillText(t + 's', x, height - pad.bottom + 16);
-    }
-
-    // 容错带
-    ctx.fillStyle = 'rgba(48, 209, 88, 0.1)';
-    for (let i = 0; i < melodyData.length - 1; i++) {
-      const m1 = melodyData[i], m2 = melodyData[i + 1];
-      const x1 = t2x(m1.time), x2 = t2x(m2.time);
-      const yTop = m2y(m1.midi + CONFIG.tolerance), yBot = m2y(m1.midi - CONFIG.tolerance);
-      ctx.fillRect(x1, yTop, x2 - x1, yBot - yTop);
-    }
-
-    // 标准旋律
-    ctx.strokeStyle = '#007aff';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    melodyData.forEach((p, i) => {
-      const x = t2x(p.time), y = m2y(p.midi);
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    });
-    ctx.stroke();
-
-    // 学生轨迹
-    ctx.lineWidth = 2;
-    for (let i = 0; i < sampleData.length - 1; i++) {
-      const s1 = sampleData[i], s2 = sampleData[i + 1];
-      if (!s1.midi || !s2.midi) continue;
-      ctx.strokeStyle = s1.isHit ? '#30d158' : '#ff453a';
-      ctx.beginPath(); ctx.moveTo(t2x(s1.time), m2y(s1.midi)); ctx.lineTo(t2x(s2.time), m2y(s2.midi)); ctx.stroke();
-    }
-    for (const s of sampleData) {
-      if (!s.midi) continue;
-      ctx.fillStyle = s.isHit ? '#30d158' : '#ff453a';
-      ctx.beginPath(); ctx.arc(t2x(s.time), m2y(s.midi), 3.2, 0, Math.PI * 2); ctx.fill();
-    }
+    state.hoverInfo = null;
+    tip.classList.add('hidden');
+    drawPortraitCanvases();
   }
 
   // ================= UI 渲染 =================
@@ -1712,9 +2177,14 @@ function buildStandaloneHtml(safeTitle: string, embeddedJson: string): string {
   function resetClassroom() {
     if (state.isPlaying) stopSession();
     if (!confirm('确定要清空当前课堂记录吗？')) return;
+    stopSnippetPlayback();
     state.students.forEach((s) => { if (s.audioUrl) URL.revokeObjectURL(s.audioUrl); });
     state.students = [];
     state.portraitIndex = 0;
+    state.portraitExpanded = false;
+    state.portraitFullscreen = false;
+    state.selectedIssueId = null;
+    state.hoverInfo = null;
     $('realtimeScore').textContent = '--';
     $('realtimeStatus').textContent = 'Ready';
     updateUI();
@@ -1749,7 +2219,13 @@ function buildStandaloneHtml(safeTitle: string, embeddedJson: string): string {
   $('btnReset').addEventListener('click', resetClassroom);
   $('dismissMicWarn').addEventListener('click', () => $('micWarningBanner').classList.add('hidden'));
   $('btnTogglePortrait').addEventListener('click', () => { state.portraitExpanded = !state.portraitExpanded; renderPortrait(); });
-  $('portraitSelect').addEventListener('change', (e) => { state.portraitIndex = Number(e.target.value); renderPortrait(); });
+  $('btnLabelMode').addEventListener('click', () => { state.labelMode = state.labelMode === 'solfege' ? 'note' : 'solfege'; renderPortrait(); });
+  $('btnFitMode').addEventListener('click', () => { state.fitMode = state.fitMode === 'scroll' ? 'fit' : 'scroll'; renderPortrait(); });
+  $('btnFullscreenPortrait').addEventListener('click', () => { state.portraitFullscreen = !state.portraitFullscreen; renderPortrait(); });
+  portraitCanvas.addEventListener('mousemove', (e) => inspectPortraitAt(e.clientX));
+  portraitCanvas.addEventListener('click', (e) => inspectPortraitAt(e.clientX));
+  portraitCanvas.addEventListener('mouseleave', () => { state.hoverInfo = null; $('portraitTooltip').classList.add('hidden'); drawPortraitCanvases(); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.portraitFullscreen) { state.portraitFullscreen = false; renderPortrait(); } });
 
   $('slotRef').addEventListener('click', () => $('inputRef').click());
   $('slotAcc').addEventListener('click', () => $('inputAcc').click());

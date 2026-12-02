@@ -63,6 +63,7 @@ export interface StudentScoreData {
   phraseScores: PhraseScore[];
   audioUrl?: string; // 远程或本地录音回放 URL
   sampleData?: SampleData[];
+  timeOffset?: number; // 自动时间轴对齐偏移量（秒，用于局部录音精准定位）
 }
 
 export interface ScoreCalculationResult {
@@ -73,6 +74,7 @@ export interface ScoreCalculationResult {
   comments: ScoreComments;
   phraseScores: PhraseScore[];
   alignedSampleData: SampleData[];
+  timeOffset: number;
 }
 
 export const RANK_TIERS: { min: number; title: string }[] = [
@@ -350,6 +352,7 @@ export function calculateBalancedScoreData(
   let alignedFrames = 0;
   let alignedHits = 0;
   let alignedDiffSum = 0;
+  let appliedOffset = 0;
 
   if (voicedSamples.length >= 20 && melodyData.length > 0) {
     // 在 ±4s 内以 0.05s 步长搜索使命中数最大的时间偏移
@@ -375,6 +378,7 @@ export function calculateBalancedScoreData(
     }
 
     if (Math.abs(bestOffset) > 0.0001) {
+      appliedOffset = bestOffset;
       for (const s of sampleData) s.time -= bestOffset;
     }
 
@@ -788,6 +792,7 @@ export function calculateBalancedScoreData(
     comments,
     phraseScores,
     alignedSampleData: sampleData,
+    timeOffset: appliedOffset,
   };
 }
 

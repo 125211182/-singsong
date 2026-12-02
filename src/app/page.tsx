@@ -86,6 +86,7 @@ export default function Home() {
   const [portraitStudentIndex, setPortraitStudentIndex] = useState(0);
   const [mobileTab, setMobileTab] = useState<'main' | 'records' | 'score'>('main');
   const [portraitExpanded, setPortraitExpanded] = useState(false);
+  const [portraitFullscreen, setPortraitFullscreen] = useState(false);
 
   // ================= 1. 工具函数 =================
   const safeParseJSON = async (
@@ -459,6 +460,7 @@ export default function Home() {
         comments: result.comments,
         phraseScores: result.phraseScores,
         sampleData: result.alignedSampleData,
+        timeOffset: result.timeOffset,
       };
 
       return [newScore, ...prev];
@@ -481,6 +483,8 @@ export default function Home() {
 
     setStudentScoreData([]);
     setPortraitStudentIndex(0);
+    setPortraitExpanded(false);
+    setPortraitFullscreen(false);
     setRealtimeScore('--');
     setRealtimeStatus('Ready');
   };
@@ -795,6 +799,15 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mobileTab]);
 
+  useEffect(() => {
+    if (!portraitFullscreen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPortraitFullscreen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [portraitFullscreen]);
+
   const studentCount = studentScoreData.length;
   const currentPortraitStudent = studentScoreData[portraitStudentIndex] || studentScoreData[0];
 
@@ -1003,61 +1016,131 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 下半部分：演唱画像 */}
-        <div className="flex flex-1 flex-col border-t border-[#333] p-3 min-h-[260px] min-w-0 shrink-0">
-          <button
-            onClick={() => setPortraitExpanded((v) => !v)}
-            className="flex items-center justify-between mb-2 rounded-lg bg-[#1c1c1f] border border-[#333] px-3 py-2 text-sm font-bold text-white cursor-pointer hover:bg-[#242427] transition-colors"
-          >
-            <span>
-              🎼 演唱画像{' '}
-              {currentPortraitStudent && (
-                <span className="text-[12px] text-[#666]">（{currentPortraitStudent.name}）</span>
+        {/* 下半部分：演唱画像（单行紧凑头栏 + 真正可收起 + 全屏讲评） */}
+        <div
+          className={`flex flex-col border-t border-[#333] px-3 py-2 min-w-0 shrink-0 ${
+            studentCount > 0 && portraitExpanded ? 'flex-1 min-h-[290px]' : ''
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2 rounded-lg bg-[#1c1c1f] border border-[#333] px-3 py-1.5">
+            <div className="flex items-center gap-2 min-w-0 overflow-x-auto">
+              <span className="text-sm font-bold text-white shrink-0">🎼 演唱画像</span>
+              {studentCount > 0 ? (
+                <div className="flex items-center gap-1.5">
+                  {studentScoreData.map((s, i) => {
+                    const active = i === portraitStudentIndex;
+                    return (
+                      <button
+                        key={s.id || i}
+                        type="button"
+                        onClick={() => {
+                          setPortraitStudentIndex(i);
+                          setPortraitExpanded(true);
+                        }}
+                        className={`rounded-md px-2.5 py-0.5 text-xs font-semibold transition-colors cursor-pointer shrink-0 border ${
+                          active
+                            ? 'border-[#0a84ff] bg-[#0a84ff]/20 text-white'
+                            : 'border-[#3a3a3f] bg-[#252529] text-[#aaa] hover:text-white'
+                        }`}
+                      >
+                        {s.name} · <span style={{ color: s.rankColor }}>{s.total}分</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <span className="text-xs text-[#666]">完成演唱后在此展示音准错音画像与纠错定位</span>
               )}
-            </span>
-            <span className="text-[#0a84ff]">
-              {studentCount === 0 ? '即将展示' : portraitExpanded ? '▲ 收起' : '▼ 展开'}
-            </span>
-          </button>
-          <div className="flex flex-1 flex-col gap-2 mt-2 min-h-0 min-w-0">
-            {studentCount > 0 && currentPortraitStudent ? (
-              <>
-                <div className="flex items-center justify-end">
-                  <select
-                    value={portraitStudentIndex}
-                    onChange={(e) => setPortraitStudentIndex(Number(e.target.value))}
-                    className="text-xs bg-[#2a2a2d] border border-[#444] rounded px-2 py-1 text-white"
-                  >
-                    {studentScoreData.map((s, i) => (
-                      <option key={s.id || i} value={i}>
-                        {s.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="flex-1 rounded-xl bg-[#1e1e20] border border-[#333] p-2 overflow-hidden min-h-0 min-w-0">
-                  {portraitExpanded ? (
-                    <SingingPortrait
-                      sampleData={currentPortraitStudent.sampleData || []}
-                      melodyData={appDataRef.current.melodyData}
-                      tolerance={CONFIG.tolerance}
-                      studentName={currentPortraitStudent.name}
-                    />
-                  ) : (
-                    <div className="h-full flex items-center justify-center text-[#555] text-sm">
-                      点击「▼ 展开」查看演唱画像
-                    </div>
-                  )}
-                </div>
-              </>
-            ) : (
-              <div className="flex-1 rounded-xl bg-[#1e1e20] border border-[#333] flex items-center justify-center text-center text-[#555] text-sm">
-                完成演唱后在此显示演唱画像
-              </div>
-            )}
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              {studentCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setPortraitExpanded((v) => !v)}
+                  className="text-xs font-semibold text-[#0a84ff] hover:text-[#409cff] cursor-pointer px-1.5 py-0.5"
+                >
+                  {portraitExpanded ? '▲ 收起' : '▼ 展开画像'}
+                </button>
+              )}
+            </div>
           </div>
+
+          {studentCount > 0 && currentPortraitStudent && portraitExpanded && (
+            <div className="mt-2 flex-1 rounded-xl bg-[#1e1e20] border border-[#333] p-2.5 overflow-hidden min-h-[220px] min-w-0">
+              <SingingPortrait
+                key={currentPortraitStudent.id || portraitStudentIndex}
+                sampleData={currentPortraitStudent.sampleData || []}
+                melodyData={appDataRef.current.melodyData}
+                tolerance={CONFIG.tolerance}
+                studentName={currentPortraitStudent.name}
+                refBuffer={appDataRef.current.refBuffer}
+                studentAudioUrl={getStudentPlaybackUrl(currentPortraitStudent)}
+                timeOffset={currentPortraitStudent.timeOffset}
+                onToggleFullscreen={() => setPortraitFullscreen(true)}
+              />
+            </div>
+          )}
         </div>
       </div>
+
+      {/* 大屏全屏讲评弹窗（桌面与移动端共用） */}
+      {portraitFullscreen && currentPortraitStudent && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-black/90 p-3 md:p-5 backdrop-blur-sm">
+          <div className="flex flex-1 flex-col rounded-2xl border border-[#333] bg-[#18181b] p-3 md:p-4 min-h-0 overflow-hidden shadow-2xl">
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#2c2c30] pb-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-base font-bold text-white">🎼 演唱画像 · 大屏讲评模式</span>
+                <div className="flex items-center gap-1.5">
+                  {studentScoreData.map((s, i) => {
+                    const active = i === portraitStudentIndex;
+                    return (
+                      <button
+                        key={s.id || i}
+                        type="button"
+                        onClick={() => setPortraitStudentIndex(i)}
+                        className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer border ${
+                          active
+                            ? 'border-[#0a84ff] bg-[#0a84ff]/20 text-white'
+                            : 'border-[#3a3a3f] bg-[#252529] text-[#aaa] hover:text-white'
+                        }`}
+                      >
+                        {s.name} · <span style={{ color: s.rankColor }}>{s.total}分</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-xs text-[#999]">
+                  音准 <strong className="text-[#30d158]">{currentPortraitStudent.pitch}</strong> · 节奏{' '}
+                  <strong className="text-[#0a84ff]">{currentPortraitStudent.rhythm}</strong> · 情绪{' '}
+                  <strong className="text-[#ffd60a]">{currentPortraitStudent.emotion}</strong>
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPortraitFullscreen(false)}
+                className="rounded-lg border border-[#444] bg-[#2a2a2e] px-3 py-1 text-xs font-semibold text-white hover:bg-[#3a3a40] cursor-pointer"
+              >
+                ✕ 关闭全屏 (ESC)
+              </button>
+            </div>
+            <div className="flex-1 min-h-0 min-w-0">
+              <SingingPortrait
+                key={`fs_${currentPortraitStudent.id || portraitStudentIndex}`}
+                sampleData={currentPortraitStudent.sampleData || []}
+                melodyData={appDataRef.current.melodyData}
+                tolerance={CONFIG.tolerance}
+                studentName={currentPortraitStudent.name}
+                refBuffer={appDataRef.current.refBuffer}
+                studentAudioUrl={getStudentPlaybackUrl(currentPortraitStudent)}
+                timeOffset={currentPortraitStudent.timeOffset}
+                isFullscreen
+                onToggleFullscreen={() => setPortraitFullscreen(false)}
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 移动端视图 */}
       <div className="md:hidden fixed inset-0 flex flex-col bg-[#121214]">
@@ -1167,10 +1250,15 @@ export default function Home() {
                 {studentCount > 0 && currentPortraitStudent ? (
                   <div className="h-[340px]">
                     <SingingPortrait
+                      key={`m_${currentPortraitStudent.id || portraitStudentIndex}`}
                       sampleData={currentPortraitStudent.sampleData || []}
                       melodyData={appDataRef.current.melodyData}
                       tolerance={CONFIG.tolerance}
                       studentName={currentPortraitStudent.name}
+                      refBuffer={appDataRef.current.refBuffer}
+                      studentAudioUrl={getStudentPlaybackUrl(currentPortraitStudent)}
+                      timeOffset={currentPortraitStudent.timeOffset}
+                      onToggleFullscreen={() => setPortraitFullscreen(true)}
                     />
                   </div>
                 ) : (
