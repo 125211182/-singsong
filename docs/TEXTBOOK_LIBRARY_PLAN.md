@@ -76,7 +76,7 @@
 
 ## 五、四阶段长期目标与里程碑清单
 
-### Phase 1：系统 MVP 底座 + 混音/二声部升级 + 六上样板准备（当前阶段 · 路线 A）
+### Phase 1：系统 MVP 底座 + 混音/二声部升级 + 六上样板册上线（✅ 已完成）
 - [x] 建立 `docs/` 三份长期 Markdown 记忆文档并写入 `AGENTS.md`
 - [x] 数据库 Schema 扩展（`textbook_songs`、`user_profiles`、`user_entitlements`、`credit_ledger`、`redemption_codes`、`singing_shares` 扩展）与可执行 SQL 迁移脚本（`supabase/migrations/20261203_textbook_library.sql`）
 - [x] 后端 API 闭环：
@@ -90,7 +90,7 @@
   - 研究团队后台 `/admin`：可视化单曲入库（支持六上 19 首标准目录快捷套用、多声部/多页乐谱、自动提取并预览校验旋律曲线）+ 曲目上下架
   - 邮箱登录/注册弹窗（Supabase Auth）
 - [x] 本地批处理脚本与六上全册加工：`scripts/extract_g6a_scores.py`（TrimBox 裁切导出 19 课 26 页高清乐谱）、`scripts/batch_separate_vocals.py`（Apple M5 Pro MPS 跑完六上全部 19 课 23 条声部干声并全部通过旋律提取质检）、`scripts/batch_upload_book.ts`（整册一键批量入库脚本）
-- [ ] **Phase 1 上线收尾**：在 Supabase 执行建表 SQL、在扣子部署并配置 `ADMIN_PASSWORD`，运行 `batch_upload_book.ts` 一键上架**六年级上册 19 首曲目**！
+- [x] **Phase 1 上线收尾**：在扣子 Supabase 开发/生产双库执行建表 SQL、完成生产环境托管部署（`https://8gvv2s26zj.coze.site`）并同步 `ADMIN_PASSWORD`，通过 `batch_upload_book.ts` 一键上架**六年级上册全部 19 首曲目**（含 4 首二声部合唱、26 页 TrimBox 高清简谱、23 轨 BS-RoFormer 干声与预提取标准旋律）并通过线上全链路回归验收！
 
 ### Phase 2：商业化权益闭环 + 教学专业度深化
 - [ ] 上线权益门禁（免费样板课开放、会员解锁全库、离线 HTML 按额度/点数扣减与买断记录）
@@ -114,3 +114,4 @@
 ## 六、进度日志（持续追加）
 
 - **2026-12-03**：完成需求研讨与架构定稿（确认粤教花城版 1–6 年级 12 册结构、双轨商业化模型、多轨混音试听台、二声部叠录合唱/双麦路线、M5 Pro 本地批处理策略），建立长期 Markdown 记忆体系并完成 Phase 1 全栈代码与本地批处理脚本落地（通过 `tsc`、`eslint`、`next build` 与单元测试）。
+- **2026-12-04**：完成扣子生产环境全链路发布（项目 `智声评（已部署）`，线上生产域名 `https://8gvv2s26zj.coze.site`）：GitHub 最新提交拉取同步、开发与生产双 Supabase 数据库建表迁移、生产环境变量 `ADMIN_PASSWORD` 校验、以及**粤教花城版六年级上册（`G6A`）全部 19 首歌唱课**一键批量上架与线上接口/TOS 签名资源 100% 回归验通，**Phase 1 圆满收官**。下一步进入 Phase 2（权益门禁、兑换码冷启动、离线水印、双麦立体声同屏评测）或按 `五上 → 四上 → ...` 推进 Phase 3 其余 8 册新版教材入库。
