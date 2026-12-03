@@ -330,7 +330,7 @@ export const G6A_PRESET_LESSONS: PresetLessonTemplate[] = [
     subtitle: '电影《闪闪的红星》主题歌',
     lessonType: 'core_singing',
     voiceMode: 'unison',
-    pdfPages: [11],
+    pdfPages: [11, 12],
     isFreeSample: true,
   },
   {
@@ -445,7 +445,7 @@ export const G6A_PRESET_LESSONS: PresetLessonTemplate[] = [
     subtitle: '二声部合唱',
     lessonType: 'two_part_choir',
     voiceMode: 'two_part',
-    pdfPages: [45, 46],
+    pdfPages: [45],
     isFreeSample: true,
   },
   {
@@ -504,7 +504,7 @@ export const G6A_PRESET_LESSONS: PresetLessonTemplate[] = [
     subtitle: '京剧传统选段',
     lessonType: 'opera_practice',
     voiceMode: 'unison',
-    pdfPages: [56, 57, 58],
+    pdfPages: [58],
   },
   {
     code: 'g6a-19',
@@ -516,6 +516,6 @@ export const G6A_PRESET_LESSONS: PresetLessonTemplate[] = [
     subtitle: '京剧传统剧目',
     lessonType: 'opera_practice',
     voiceMode: 'unison',
-    pdfPages: [60, 61, 62, 64, 65],
+    pdfPages: [61, 62, 63, 64, 65],
   },
 ];

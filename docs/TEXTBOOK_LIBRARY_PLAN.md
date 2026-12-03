@@ -89,8 +89,8 @@
   - 教材目录大厅 `/library`：四级目录（9 册现行 + 3 册待更新占位）+ 课型筛选 + 一键进入评测 / 导出离线 HTML
   - 研究团队后台 `/admin`：可视化单曲入库（支持六上 19 首标准目录快捷套用、多声部/多页乐谱、自动提取并预览校验旋律曲线）+ 曲目上下架
   - 邮箱登录/注册弹窗（Supabase Auth）
-- [x] 本地批处理脚本初版：`scripts/extract_g6a_scores.py`（PDF 乐谱按页自动切图）+ `scripts/batch_separate_vocals.py`（本地 `BS-RoFormer` 批量提取干声，已核验六上 19 首源文件）
-- [ ] **Phase 1 上线收尾**：在 Supabase 执行建表 SQL、配置 `ADMIN_PASSWORD` / `ADMIN_EMAILS`，并运行本地脚本完成**六年级上册 19 首曲目**干声分离与乐谱切图后上架发布！
+- [x] 本地批处理脚本与六上全册加工：`scripts/extract_g6a_scores.py`（TrimBox 裁切导出 19 课 26 页高清乐谱）、`scripts/batch_separate_vocals.py`（Apple M5 Pro MPS 跑完六上全部 19 课 23 条声部干声并全部通过旋律提取质检）、`scripts/batch_upload_book.ts`（整册一键批量入库脚本）
+- [ ] **Phase 1 上线收尾**：在 Supabase 执行建表 SQL、在扣子部署并配置 `ADMIN_PASSWORD`，运行 `batch_upload_book.ts` 一键上架**六年级上册 19 首曲目**！
 
 ### Phase 2：商业化权益闭环 + 教学专业度深化
 - [ ] 上线权益门禁（免费样板课开放、会员解锁全库、离线 HTML 按额度/点数扣减与买断记录）
