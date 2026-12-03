@@ -1,5 +1,5 @@
 /**
- * 分享API - 创建分享链接
+ * 分享API - 创建分享链接（兼容自由上传与教材曲库复用）
  * POST /api/share
  */
 
@@ -7,69 +7,71 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseClient } from '@/storage/database/supabase-client';
 import { nanoid } from 'nanoid';
 
-// 生成唯一分享ID
 function generateShareId(): string {
   return nanoid(10);
 }
 
 export async function POST(request: NextRequest) {
-  // 延迟初始化Supabase客户端
   const supabase = getSupabaseClient();
   try {
     const body = await request.json();
-    const { 
-      voiceUrl,      // 干声URL
-      accompanimentUrl, // 伴奏URL  
-      scoreImageUrl, // 乐谱图片URL
-      scores,        // 评分数据
-      phrases        // 乐句数据
+    const {
+      voiceUrl,
+      accompanimentUrl,
+      scoreImageUrl,
+      scores,
+      phrases,
+      songId,
+      songTitle,
     } = body;
 
-    // 验证必填字段
-    if (!voiceUrl) {
-      return NextResponse.json(
-        { error: '缺少必要参数' },
-        { status: 400 }
-      );
+    if (!voiceUrl && !songId) {
+      return NextResponse.json({ error: '缺少必要参数' }, { status: 400 });
     }
 
-    // 生成唯一分享ID
     const shareId = generateShareId();
+    const baseRecord: Record<string, unknown> = {
+      id: shareId,
+      voice_url: voiceUrl || `song:${songId}`,
+      accompaniment_url: accompanimentUrl || null,
+      score_image_url: scoreImageUrl || null,
+      scores: scores || null,
+      phrases: phrases || null,
+      created_at: new Date().toISOString(),
+    };
 
-    // 保存分享数据到数据库
-    const { data, error } = await supabase
+    const extendedRecord =
+      songId || songTitle
+        ? { ...baseRecord, song_id: songId || null, song_title: songTitle || null }
+        : baseRecord;
+
+    let { error } = await supabase
       .from('singing_shares')
-      .insert({
-        id: shareId,
-        voice_url: voiceUrl,
-        accompaniment_url: accompanimentUrl || null,
-        score_image_url: scoreImageUrl || null,
-        scores: scores || null,
-        phrases: phrases || null,
-        created_at: new Date().toISOString()
-      })
-      .select()
+      .insert(extendedRecord)
+      .select('id')
       .single();
+
+    // 若线上旧表尚未执行新增列迁移，自动回退写入基础列，确保分享 100% 不中断
+    if (error && (songId || songTitle) && error.message?.includes('column')) {
+      const retry = await supabase
+        .from('singing_shares')
+        .insert(baseRecord)
+        .select('id')
+        .single();
+      error = retry.error;
+    }
 
     if (error) {
       console.error('Supabase insert error:', error);
-      return NextResponse.json(
-        { error: '保存分享数据失败' },
-        { status: 500 }
-      );
+      return NextResponse.json({ error: '保存分享数据失败' }, { status: 500 });
     }
 
-    // 返回分享ID，前端自行拼接完整URL
     return NextResponse.json({
       success: true,
-      shareId
+      shareId,
     });
-
   } catch (error) {
     console.error('Share API error:', error);
-    return NextResponse.json(
-      { error: '服务器错误' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: '服务器错误' }, { status: 500 });
   }
 }

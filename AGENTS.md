@@ -1,5 +1,11 @@
 # 智能声乐评测应用 (AI Singing Evaluator)
 
+## 长期项目记忆（开始工作前必读！）
+本项目正在从单次评测工具演进为**「粤教花城版小学音乐 1–6 年级歌唱评分教材项目库（含邮箱登录、双轨商业化、多轨混音与二声部合唱）」**。任何涉及教材曲库、商业化权限、二声部/混音引擎或素材批处理的任务，**开始前必须先读取以下三份长期记忆文档，并在完成节点后同步回写进度**：
+- 架构与长期蓝图：[docs/TEXTBOOK_LIBRARY_PLAN.md](docs/TEXTBOOK_LIBRARY_PLAN.md)
+- 粤教花城版 1–6 年级 12 册进度总账：[docs/YUEJIAO_1_6_TRACKER.md](docs/YUEJIAO_1_6_TRACKER.md)
+- 研究团队素材加工与全自动批处理 SOP：[docs/TEAM_PRODUCTION_SOP.md](docs/TEAM_PRODUCTION_SOP.md)
+
 ## 项目概览
 基于 Next.js 的智能声乐评测应用，包含音频上传、实时音高检测、旋律可视化、多维度评分（音准、节奏、情绪）、乐句级细粒度评分和详细评语生成功能，支持数据分享。
 
